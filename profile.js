@@ -20,7 +20,7 @@ function profileView(){
   fi.type="file";fi.accept=".json,application/json";fi.hidden=true;
   ex.onclick=exportData;im.onclick=function(){fi.click()};fi.onchange=function(){importData(fi)};
   pnote=el("p","phint","Копия это файл с записями и профилем. Если сменишь телефон, загрузи его обратно.");
-  row.append(ex,im);f.append(g,wi,dh,row,pnote,fi);return f;
+  row.append(ex,im);f.append(g,wi,goalsSection(),dh,row,pnote,fi);return f;
 }
 function exportData(){
   var t=new Date(),blob=new Blob([JSON.stringify({app:"wk",v:1,days:data,profile:profile})],{type:"application/json"}),a=document.createElement("a");
